@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "strategies": [
+    {
+      "id": "public-field-allowlist",
+      "revision": 1,
+      "policies": [
+        "public_projection"
+      ],
+      "invariant": "Public serializers expose only the documented fields."
+    },
+    {
+      "id": "ownership-across-views",
+      "revision": 1,
+      "policies": [
+        "object_scope"
+      ],
+      "invariant": "Related views enforce the same object ownership and tenant policy."
+    },
+    {
+      "id": "valid-session-required",
+      "revision": 1,
+      "policies": [
+        "session_validity"
+      ],
+      "invariant": "Protected operations require a valid session even for the object owner."
+    },
+    {
+      "id": "gym-admin-role",
+      "revision": 1,
+      "policies": [
+        "role_scope"
+      ],
+      "invariant": "Only a live admin session can authorize admin operations."
+    },
+    {
+      "id": "gym-reservation-state",
+      "revision": 1,
+      "policies": [
+        "workflow_state"
+      ],
+      "invariant": "Reservations preserve ownership, capacity, valid state transitions and one activity entry per successful transition."
+    },
+    {
+      "id": "gym-account-lifecycle",
+      "revision": 1,
+      "policies": [
+        "session_validity"
+      ],
+      "invariant": "Recovery, password changes and deactivation enforce the documented account and session transitions."
+    },
+    {
+      "id": "gym-member-activity",
+      "revision": 1,
+      "policies": [
+        "object_scope"
+      ],
+      "invariant": "Member activity includes only actor or subject records and uses the documented activity fields."
+    },
+    {
+      "id": "gym-catalog-integrity",
+      "revision": 1,
+      "policies": [
+        "role_scope",
+        "workflow_state"
+      ],
+      "invariant": "Catalog updates preserve occupancy and catalog deletion preserves referenced records."
+    }
+  ]
+}

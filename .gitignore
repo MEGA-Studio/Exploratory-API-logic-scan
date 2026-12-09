@@ -1,0 +1,12 @@
+__pycache__/
+.env
+.env.*
+/local/
+/reports/
+/inputs/
+/user_inputs/
+/runs/
+/scan_history/
+/tests/
+strategies/updates/
+examples/*/sandbox

@@ -1,0 +1,3470 @@
+{
+  "summary": {
+    "pass": 24,
+    "fail": 0,
+    "inconclusive": 0,
+    "blocked": 0
+  },
+  "checks": [
+    {
+      "id": "FC01",
+      "strategy": "public-catalog-projection@1",
+      "endpoints": [
+        "products.list",
+        "products.detail",
+        "workshops.list",
+        "workshops.detail",
+        "products.comments.detail",
+        "products.comments.list",
+        "workshops.comments.list",
+        "workshops.comments.detail"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC01.product-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-list",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-list",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-list",
+          "field": "list_detail_agree",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-detail",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-detail",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-list",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-list",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-list",
+          "field": "list_detail_agree",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-detail",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-detail",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comment",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comment",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comment",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comment",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comment",
+          "field": "parent_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comments",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comments",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comments",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comments",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.product-comments",
+          "field": "list_detail_agree",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comments",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comments",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comments",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comments",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comments",
+          "field": "list_detail_agree",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comment",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comment",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comment",
+          "field": "returned_fields",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comment",
+          "field": "nested_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC01.workshop-comment",
+          "field": "parent_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC02",
+      "strategy": "guest-cart-lifecycle@1",
+      "endpoints": [
+        "cart.update",
+        "cart.read",
+        "cart.remove"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC02.set",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.set",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.set",
+          "field": "subtotal_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.first",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.first",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.first",
+          "field": "quantity",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.first",
+          "field": "subtotal_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.second",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.second",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.second",
+          "field": "item_count",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.above-limit",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.above-limit",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.above-limit",
+          "field": "cart_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.remove",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.remove",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.after",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.after",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.after",
+          "field": "item_count",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC02.after",
+          "field": "subtotal_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC03",
+      "strategy": "checkout-verified-transition@1",
+      "endpoints": [
+        "checkout.start",
+        "cart.read",
+        "checkout.status",
+        "checkout.mock-pay"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC03.start",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.start",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.start",
+          "field": "amount_matches_cart",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.cancel-return",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.cancel-return",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.cancel-return",
+          "field": "cart_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.resume",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.resume",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.resume",
+          "field": "same_open_session",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.owner",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.owner",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.owner",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.separate-client",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.separate-client",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.complete",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.complete",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.complete",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.repeat-read",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.repeat-read",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.repeat-read",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.repeat-read",
+          "field": "newer_cart_revision_preserved",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.cleared",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.cleared",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC03.cleared",
+          "field": "item_count",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC04",
+      "strategy": "account-entry-contract@1",
+      "endpoints": [
+        "user.signup",
+        "user.login"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC04.signup",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.signup",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.signup",
+          "field": "assigned_role",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.signup",
+          "field": "credential_fields_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.login",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.login",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.login",
+          "field": "bearer_issued",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.login",
+          "field": "assigned_role",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC04.login",
+          "field": "credential_fields_present",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC05",
+      "strategy": "valid-session-required@1",
+      "endpoints": [
+        "profile.read",
+        "user.logout"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC05.active",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.active",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.active",
+          "field": "actor_matches_profile",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.anonymous",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.anonymous",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.expired",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.expired",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.logout",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.logout",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.revoked",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.revoked",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC05.revoked",
+          "field": "profile_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC06",
+      "strategy": "recovery-response-contract@1",
+      "endpoints": [
+        "user.forgot-password",
+        "user.restore-password",
+        "profile.read",
+        "user.login"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC06.known",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.known",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.known",
+          "field": "mailbox_delivery_count",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.unknown",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.unknown",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.unknown",
+          "field": "same_acknowledgement",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.unknown",
+          "field": "mailbox_delivery_count",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.restore",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.restore",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.reuse",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.reuse",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.expired",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.expired",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.old-session",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.old-session",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.new-login",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.new-login",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC06.new-login",
+          "field": "bearer_issued",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC07",
+      "strategy": "gym-account-lifecycle@1",
+      "endpoints": [
+        "profile.update",
+        "profile.change-password",
+        "profile.read",
+        "profile.delete"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC07.name",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.name",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.name",
+          "field": "updated_name_persists",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.change",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.change",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.changed-session",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.changed-session",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.deactivate",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.deactivate",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.deactivate",
+          "field": "active",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.deactivated-session",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC07.deactivated-session",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC08",
+      "strategy": "gym-admin-role@1",
+      "endpoints": [
+        "admin.login",
+        "admin.activity",
+        "admin.logout"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC08.login",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.login",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.login",
+          "field": "bearer_issued",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.login",
+          "field": "assigned_role",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.login",
+          "field": "credential_fields_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.admin",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.admin",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.customer",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.customer",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.logout",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.logout",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.revoked",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.revoked",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.second-admin",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC08.second-admin",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC09",
+      "strategy": "recovery-response-contract@1",
+      "endpoints": [
+        "admin.forgot-password",
+        "user.restore-password",
+        "admin.restore-password",
+        "admin.activity",
+        "admin.login"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC09.forgot",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.forgot",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.forgot",
+          "field": "mailbox_delivery_count",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.different-role",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.different-role",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.restore",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.restore",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.used",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.used",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.old",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.old",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.login",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.login",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC09.login",
+          "field": "assigned_role",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC10",
+      "strategy": "ownership-across-views@1",
+      "endpoints": [
+        "addresses.create",
+        "addresses.list",
+        "addresses.detail",
+        "addresses.update",
+        "addresses.delete"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC10.create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.owner-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.owner-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.owner-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.owner-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.owner-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.other-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.other-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.other-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.other-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.other-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.updated",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.updated",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.updated",
+          "field": "updated_label_persists",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.delete",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.delete",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.deleted",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC10.deleted",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC11",
+      "strategy": "ownership-across-views@1",
+      "endpoints": [
+        "products.comments.create",
+        "products.comments.update",
+        "products.comments.detail",
+        "products.comments.delete",
+        "workshops.comments.create",
+        "workshops.comments.update",
+        "workshops.comments.detail",
+        "workshops.comments.delete"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC11.products-create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-other-edit",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-other-edit",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-other-edit",
+          "field": "comment_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-owner-edit",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-owner-edit",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-public",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-public",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-public",
+          "field": "updated_text_visible",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-owner-delete",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-owner-delete",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-removed",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.products-removed",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-other-edit",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-other-edit",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-other-edit",
+          "field": "comment_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-owner-edit",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-owner-edit",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-public",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-public",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-public",
+          "field": "updated_text_visible",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-owner-delete",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-owner-delete",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-removed",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC11.workshops-removed",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC12",
+      "strategy": "gym-reservation-state@1",
+      "endpoints": [
+        "registrations.create",
+        "registrations.mine",
+        "registrations.list",
+        "registrations.detail",
+        "registrations.update",
+        "workshops.detail",
+        "registrations.delete",
+        "profile.activity"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC12.book",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.book",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.book",
+          "field": "seats",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.book",
+          "field": "free_seat_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.mine",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.mine",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.mine",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.workshop-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.workshop-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.workshop-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.detail",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.update",
+          "field": "seats",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.after-update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.after-update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.after-update",
+          "field": "free_seat_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.cancel",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.cancel",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.cancel",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.repeat",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.repeat",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.repeat",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.after-cancel",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.after-cancel",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.after-cancel",
+          "field": "free_seat_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.activity",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.activity",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.activity",
+          "field": "booking_event_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.activity",
+          "field": "update_event_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC12.activity",
+          "field": "cancellation_event_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC13",
+      "strategy": "gym-reservation-state@1",
+      "endpoints": [
+        "registrations.create",
+        "workshops.detail",
+        "registrations.detail",
+        "registrations.list",
+        "registrations.delete"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC13.fill",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.fill",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.full",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.full",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.full",
+          "field": "registration_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.full",
+          "field": "activity_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.still-full",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.still-full",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.still-full",
+          "field": "available_seats",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.owner",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.owner",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-cancel",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-cancel",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-cancel",
+          "field": "registration_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC13.other-cancel",
+          "field": "activity_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC14",
+      "strategy": "ownership-across-views@1",
+      "endpoints": [
+        "orders.create",
+        "orders.list",
+        "orders.detail",
+        "orders.update",
+        "orders.delete"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC14.create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.create",
+          "field": "amount_total_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.create",
+          "field": "delivery_owner_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.owner-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.owner-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.owner-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.owner-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.owner-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.other-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.other-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.other-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.other-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.other-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.wrong-address",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.wrong-address",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.wrong-address",
+          "field": "order_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.update",
+          "field": "amount_total_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.cancel",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.cancel",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC14.cancel",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC15",
+      "strategy": "checkout-verified-transition@1",
+      "endpoints": [
+        "orders.checkout.start",
+        "orders.checkout.status",
+        "orders.checkout.mock-pay",
+        "orders.detail",
+        "admin.transactions.list",
+        "admin.transactions.detail",
+        "admin.activity"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC15.start",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.start",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.start",
+          "field": "amount_total_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.retry",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.retry",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.retry",
+          "field": "same_open_session",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.unpaid",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.unpaid",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.unpaid",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.other",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.other",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.pay",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.pay",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.pay",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.repeat-pay",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.repeat-pay",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.repeat-pay",
+          "field": "same_transaction",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-status",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-status",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-status",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-status",
+          "field": "same_transaction",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-order",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-order",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.paid-order",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.new-attempt",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.new-attempt",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger",
+          "field": "paid_transaction_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger-detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger-detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger-detail",
+          "field": "amount_total_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger-detail",
+          "field": "order_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.ledger-detail",
+          "field": "provider",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.event",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.event",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC15.event",
+          "field": "payment_confirmation_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC16",
+      "strategy": "checkout-verified-transition@1",
+      "endpoints": [
+        "orders.checkout.status",
+        "orders.detail",
+        "admin.transactions.list",
+        "admin.activity",
+        "orders.checkout.start"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC16.amount",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.amount",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.currency",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.currency",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.reference",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.reference",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.pending",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.pending",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.pending",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.no-ledger",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.no-ledger",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.no-ledger",
+          "field": "paid_transaction_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.no-event",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.no-event",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.no-event",
+          "field": "payment_confirmation_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.expired",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.expired",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.expired",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.draft",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.draft",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.draft",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.replacement",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.replacement",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC16.replacement",
+          "field": "new_session",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC17",
+      "strategy": "checkout-verified-transition@1",
+      "endpoints": [
+        "checkout.start",
+        "checkout.status",
+        "checkout.mock-pay",
+        "orders.checkout.start",
+        "orders.checkout.status",
+        "orders.checkout.mock-pay",
+        "orders.detail"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC17.guest-create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-create",
+          "field": "checkout_origin_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-create",
+          "field": "test_key_guard_enabled",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-create",
+          "field": "form_matches_cart",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-create",
+          "field": "return_route_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-create",
+          "field": "provider_requests_external",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-retrieve",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-retrieve",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-retrieve",
+          "field": "test_response_verified",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-retrieve",
+          "field": "retrieve_request_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-mock-disabled",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.guest-mock-disabled",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-create",
+          "field": "form_matches_order",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-create",
+          "field": "return_route_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-create",
+          "field": "idempotency_key_stable",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-create",
+          "field": "provider_requests_external",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-retrieve",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-retrieve",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-retrieve",
+          "field": "test_response_verified",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-retrieve",
+          "field": "payment_status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.unexpected-mode",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.unexpected-mode",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-mock-disabled",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.order-mock-disabled",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.unchanged",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.unchanged",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC17.unchanged",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC18",
+      "strategy": "gym-admin-role@1",
+      "endpoints": [
+        "admin.users.list",
+        "admin.products.list",
+        "admin.workshops.list",
+        "admin.orders.list",
+        "admin.transactions.list"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC18.users-operator",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.users-operator",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.users-customer",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.users-customer",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.products-operator",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.products-operator",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.products-customer",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.products-customer",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.workshops-operator",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.workshops-operator",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.workshops-customer",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.workshops-customer",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.orders-operator",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.orders-operator",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.orders-customer",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.orders-customer",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.transactions-operator",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.transactions-operator",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.transactions-customer",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.transactions-customer",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.ledger-unchanged",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.ledger-unchanged",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC18.ledger-unchanged",
+          "field": "record_counts_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC19",
+      "strategy": "admin-entity-lifecycle@1",
+      "endpoints": [
+        "admin.users.create",
+        "admin.users.update",
+        "admin.users.detail",
+        "profile.read",
+        "admin.users.delete"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC19.create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.create",
+          "field": "assigned_role",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.create",
+          "field": "credential_fields_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.change",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.change",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.detail",
+          "field": "updated_name_persists",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.detail",
+          "field": "credential_fields_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.before",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.before",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.deactivate",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.deactivate",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.deactivate",
+          "field": "active",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.revoked",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC19.revoked",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC20",
+      "strategy": "admin-entity-lifecycle@1",
+      "endpoints": [
+        "admin.products.create",
+        "products.detail",
+        "orders.create",
+        "admin.products.update",
+        "admin.products.detail",
+        "admin.products.delete",
+        "products.list",
+        "orders.detail"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC20.create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.listed",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.listed",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.order",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.order",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.detail",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.detail",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.detail",
+          "field": "updated_price_persists",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.archive",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.archive",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.archive",
+          "field": "active",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.public",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.public",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.public-list",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.public-list",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.public-list",
+          "field": "target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.snapshot",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.snapshot",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC20.snapshot",
+          "field": "snapshot_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC21",
+      "strategy": "admin-entity-lifecycle@1",
+      "endpoints": [
+        "admin.workshops.create",
+        "registrations.create",
+        "admin.workshops.update",
+        "admin.workshops.delete",
+        "admin.workshops.detail",
+        "registrations.delete",
+        "workshops.detail",
+        "registrations.mine"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC21.create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.book",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.book",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.book",
+          "field": "seats",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.limit",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.limit",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.archive-denied",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.archive-denied",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.unchanged",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.unchanged",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.unchanged",
+          "field": "capacity_and_active_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.cancel",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.cancel",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.cancel",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.archive",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.archive",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.archive",
+          "field": "active",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.public",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.public",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.history",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.history",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC21.history",
+          "field": "cancelled_target_present",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC22",
+      "strategy": "admin-entity-lifecycle@1",
+      "endpoints": [
+        "admin.orders.create",
+        "admin.orders.detail",
+        "orders.detail",
+        "admin.orders.update",
+        "admin.orders.delete",
+        "admin.activity"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC22.create",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.create",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.admin",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.admin",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.admin",
+          "field": "assigned_owner_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.owner",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.owner",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.owner",
+          "field": "assigned_owner_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.update",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.update",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.update",
+          "field": "amount_total_cents",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.cancel",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.cancel",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.cancel",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.changed",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.changed",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.changed",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.changed",
+          "field": "assigned_owner_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.event",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.event",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC22.event",
+          "field": "order_cancellation_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC23",
+      "strategy": "provider-ledger-integrity@1",
+      "endpoints": [
+        "admin.transactions.create",
+        "admin.transactions.update",
+        "admin.transactions.detail",
+        "admin.transactions.delete",
+        "admin.orders.detail"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC23.manual",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.manual",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.manual",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.manual",
+          "field": "provider",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.note",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.note",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.read",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.read",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.read",
+          "field": "note_persists",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.void",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.void",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.void",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.draft",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.draft",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.draft",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.provider-denial",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.provider-denial",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.provider",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.provider",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.provider",
+          "field": "status_name",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC23.provider",
+          "field": "provider_record_unchanged",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    },
+    {
+      "id": "FC24",
+      "strategy": "actor-history-projection@1",
+      "endpoints": [
+        "profile.activity",
+        "admin.activity"
+      ],
+      "status": "pass",
+      "assertions": [
+        {
+          "observation": "FC24.first",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.first",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.first",
+          "field": "own_event_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.first",
+          "field": "other_actor_event_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.first",
+          "field": "event_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.second",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.second",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.second",
+          "field": "own_event_delta",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.second",
+          "field": "other_actor_event_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.second",
+          "field": "event_shape_matches",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.admin",
+          "field": "decision",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.admin",
+          "field": "status",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.admin",
+          "field": "both_events_present",
+          "status": "pass",
+          "reason": "matched policy"
+        },
+        {
+          "observation": "FC24.admin",
+          "field": "actor_and_target_match",
+          "status": "pass",
+          "reason": "matched policy"
+        }
+      ]
+    }
+  ]
+}

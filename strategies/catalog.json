@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "strategies": [
+    {"id": "public-field-allowlist", "revision": 1, "policies": ["public_projection"], "invariant": "Public serializers expose only the documented fields."},
+    {"id": "ownership-across-views", "revision": 1, "policies": ["object_scope"], "invariant": "Related views enforce the same object ownership and tenant policy."},
+    {"id": "valid-session-required", "revision": 1, "policies": ["session_validity"], "invariant": "Protected operations require a valid session even for the object owner."},
+    {"id": "role-required", "revision": 1, "policies": ["role_scope"], "invariant": "Only the assigned role can make a review decision."},
+    {"id": "review-before-refund", "revision": 1, "policies": ["role_scope", "workflow_state"], "invariant": "The order, refund, and ledger views reflect a single approved refund transition."}
+  ]
+}

@@ -1,0 +1,16 @@
+# Test plan
+
+| Case ID | User action | Endpoint IDs | Actor / fixture aliases | Preconditions | Expected status and state | Expected side effects |
+| --- | --- | --- | --- | --- | --- | --- |
+| U01–U12 | Browse, mutate guest cart, check out, and exercise Stripe request serialization | products.*, cart.*, checkout.* | guest / catalog | Isolated unit fixture | Catalog, quantity and gateway behavior verified | Simulated payment clears only the matching cart revision |
+| U13–U14 | Validate seed counts, fixture links and inventory uniqueness | catalog and all route groups | synthetic fixtures | Fresh expanded domain | All activity actors and targets resolve. Every paid fixture transaction agrees with its order. | None |
+| U15–U17 | Issue, expire and reset authentication | user.login, user.restore-password, admin.restore-password | customer, admin | Controlled clock and injected mailbox | Tokens are role-scoped. Password reset revokes prior tokens and rejects reuse. | One new password digest on a valid reset |
+| U18 | Book the remaining seats and cancel | registrations.create, registrations.delete | customer, other-customer / workshop-16 | Available workshop | A full workshop rejects additional seats. Cancellation releases the seats. | Registration events |
+| U19–U22 | Snapshot order price and address, verify payment, handle mismatch, renew expired checkout | orders.*, orders.checkout.* | customer / address-01 | Draft order | Payment records exactly once. Mismatch leaves order pending. Expiration allows a fresh checkout. | One transaction on valid payment |
+| H01–H10 | Exercise original guest flow and storefront through HTTP | products.*, cart.*, checkout.* | guest | Mock server | All eight base APIs respond per contract | Temporary guest state |
+| H11–H14 | Signup, login, logout, profile, password changes and resets for both roles | user.*, profile.*, admin.login, admin.logout, admin.forgot-password, admin.restore-password | customer, admin | Seed/mock mailbox | Bearer tokens returned. Invalidated tokens receive 401. | User lifecycle and login events |
+| H15–H16 | Browse workshops and exercise both comment APIs | products.comments.*, workshops.* | customer, other-customer | Valid parents | Create, read, edit and delete work for owner. Public reads reflect state. | Comment history |
+| H17 | List, book, edit and cancel registration | registrations.*, workshops.detail | customer / workshop-16 | Workshop has seats | Available seats decrease and recover | Book/update/cancel events |
+| H18–H19 | Exercise delivery address and draft order lifecycle | addresses.*, orders.* | customer / address-01 | Authenticated | Successful CRUD, correctly computed draft total | Delete address or cancel draft |
+| H20 | Retry and complete order checkout, view admin ledger and history | orders.checkout.*, admin.transactions.detail, admin.activity | customer, admin | Draft order | Paid order and one linked transaction | A single payment confirmation event |
+| H21–H25 | Exercise admin CRUD for all five entity types | admin.users.*, admin.products.*, admin.workshops.*, admin.orders.*, admin.transactions.* | admin, customer | Seed admin | Admin mutations succeed and customer requests to admin lists return 403 | Deactivation, archiving, draft cancellation and manual transaction void are visible |

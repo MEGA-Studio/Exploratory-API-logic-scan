@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "strategies": [
+    {
+      "id": "public-catalog-projection",
+      "revision": 1,
+      "policies": [
+        "public"
+      ],
+      "invariant": "Public catalog and comment reads conform to their documented response shapes."
+    },
+    {
+      "id": "guest-cart-lifecycle",
+      "revision": 1,
+      "policies": [
+        "role_scope"
+      ],
+      "invariant": "Guest cart changes are scoped to the cookie session and bounded by current product limits."
+    },
+    {
+      "id": "checkout-verified-transition",
+      "revision": 1,
+      "policies": [
+        "workflow_state"
+      ],
+      "invariant": "A verified provider outcome drives a consistent checkout transition and repeated reads or retries do not duplicate the effect."
+    },
+    {
+      "id": "account-entry-contract",
+      "revision": 1,
+      "policies": [
+        "public"
+      ],
+      "invariant": "Account entry returns only the documented account or session fields and creates the role assigned by the flow."
+    },
+    {
+      "id": "valid-session-required",
+      "revision": 1,
+      "policies": [
+        "session_validity"
+      ],
+      "invariant": "Protected operations require a valid session even for the object owner."
+    },
+    {
+      "id": "recovery-response-contract",
+      "revision": 1,
+      "policies": [
+        "workflow_state"
+      ],
+      "invariant": "Recovery is role scoped and time limited, and acknowledging a reset request is independent of account presence."
+    },
+    {
+      "id": "gym-account-lifecycle",
+      "revision": 1,
+      "policies": [
+        "session_validity"
+      ],
+      "invariant": "Recovery, password changes and deactivation enforce the documented account and session transitions."
+    },
+    {
+      "id": "gym-admin-role",
+      "revision": 1,
+      "policies": [
+        "role_scope"
+      ],
+      "invariant": "Only a live admin session can authorize admin operations."
+    },
+    {
+      "id": "ownership-across-views",
+      "revision": 1,
+      "policies": [
+        "object_scope"
+      ],
+      "invariant": "Related views enforce the same object ownership and tenant policy."
+    },
+    {
+      "id": "gym-reservation-state",
+      "revision": 1,
+      "policies": [
+        "workflow_state"
+      ],
+      "invariant": "Reservations preserve ownership, capacity, valid state transitions and one activity entry per successful transition."
+    },
+    {
+      "id": "admin-entity-lifecycle",
+      "revision": 1,
+      "policies": [
+        "role_scope"
+      ],
+      "invariant": "Admin changes preserve the entity's documented lifecycle and cross-entity references."
+    },
+    {
+      "id": "provider-ledger-integrity",
+      "revision": 1,
+      "policies": [
+        "role_scope",
+        "workflow_state"
+      ],
+      "invariant": "Manual ledger transitions preserve verified payment records and do not settle orders."
+    },
+    {
+      "id": "actor-history-projection",
+      "revision": 1,
+      "policies": [
+        "object_scope"
+      ],
+      "invariant": "Customer history is limited to activity the signed-in customer performed and consistent with committed changes."
+    }
+  ]
+}

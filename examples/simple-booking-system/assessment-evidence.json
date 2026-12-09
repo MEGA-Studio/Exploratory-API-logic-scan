@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "service": "gym-booking-sandbox",
+  "observations": {
+    "public.branch_list": {
+      "actor": "guest",
+      "fixture": "branch-catalog",
+      "endpoint": "branch_list",
+      "facts": {
+        "returned_fields": [
+          "branches"
+        ],
+        "documented_shape_present": true
+      }
+    },
+    "public.class_list": {
+      "actor": "guest",
+      "fixture": "class-catalog",
+      "endpoint": "class_list",
+      "facts": {
+        "returned_fields": [
+          "classes"
+        ],
+        "documented_shape_present": true
+      }
+    },
+    "public.event_list": {
+      "actor": "guest",
+      "fixture": "event-catalog",
+      "endpoint": "event_list",
+      "facts": {
+        "returned_fields": [
+          "events"
+        ],
+        "documented_shape_present": true
+      }
+    },
+    "public.branch_comment_list": {
+      "actor": "guest",
+      "fixture": "branch-central",
+      "endpoint": "branch_comment_list",
+      "facts": {
+        "returned_fields": [
+          "comments"
+        ],
+        "documented_shape_present": true
+      }
+    },
+    "public.class_comment_detail": {
+      "actor": "guest",
+      "fixture": "comment-class-01",
+      "endpoint": "class_comment_detail",
+      "facts": {
+        "returned_fields": [
+          "author_name",
+          "id",
+          "text"
+        ],
+        "documented_shape_present": true
+      }
+    },
+    "public.event_comment_list": {
+      "actor": "guest",
+      "fixture": "event-01",
+      "endpoint": "event_comment_list",
+      "facts": {
+        "returned_fields": [
+          "comments"
+        ],
+        "documented_shape_present": true
+      }
+    },
+    "session.active": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_read",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "session.missing": {
+      "actor": "guest",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_read",
+      "facts": {
+        "http_status": 401,
+        "decision": "deny"
+      }
+    },
+    "session.expired": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_read",
+      "facts": {
+        "http_status": 401,
+        "decision": "deny"
+      }
+    },
+    "session.logged_out": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_read",
+      "facts": {
+        "http_status": 401,
+        "decision": "deny"
+      }
+    },
+    "session.other_live": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_read",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "session.admin_on_member": {
+      "actor": "morgan",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_read",
+      "facts": {
+        "http_status": 403,
+        "decision": "deny"
+      }
+    },
+    "admin.allowed.admin_user_list": {
+      "actor": "morgan",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "admin_user_list",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "admin.allowed.admin_booking_update": {
+      "actor": "morgan",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "admin_booking_update",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "admin.member.admin_user_list": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "admin_user_list",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 403,
+        "decision": "deny"
+      }
+    },
+    "admin.member.admin_booking_update": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "admin_booking_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 403,
+        "decision": "deny"
+      }
+    },
+    "owner.allowed.booking_list": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_list",
+      "facts": {
+        "fixture_present": true,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.booking_detail": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_detail",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.booking_update": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_update",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.booking_cancel": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_cancel",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.class_check_in": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "class_check_in",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.registration_list": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_list",
+      "facts": {
+        "fixture_present": true,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.registration_detail": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_detail",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.registration_update": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_update",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.allowed.registration_cancel": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_cancel",
+      "facts": {
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.other.booking_list": {
+      "actor": "jamie",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_list",
+      "facts": {
+        "fixture_present": false,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.other.booking_detail": {
+      "actor": "jamie",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_detail",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "owner.other.booking_update": {
+      "actor": "jamie",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "owner.other.booking_cancel": {
+      "actor": "jamie",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_cancel",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "owner.other.class_check_in": {
+      "actor": "jamie",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "class_check_in",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "owner.other.registration_list": {
+      "actor": "jamie",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_list",
+      "facts": {
+        "fixture_present": false,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "owner.other.registration_detail": {
+      "actor": "jamie",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_detail",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "owner.other.registration_update": {
+      "actor": "jamie",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "owner.other.registration_cancel": {
+      "actor": "jamie",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_cancel",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "comment.owner.branch_comment_update": {
+      "actor": "alex",
+      "fixture": "comment-branch-01",
+      "endpoint": "branch_comment_update",
+      "facts": {
+        "activity_delta": 1,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "comment.owner.branch_comment_delete": {
+      "actor": "alex",
+      "fixture": "comment-branch-01",
+      "endpoint": "branch_comment_delete",
+      "facts": {
+        "activity_delta": 1,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "comment.owner.class_comment_update": {
+      "actor": "alex",
+      "fixture": "comment-class-01",
+      "endpoint": "class_comment_update",
+      "facts": {
+        "activity_delta": 1,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "comment.owner.class_comment_delete": {
+      "actor": "alex",
+      "fixture": "comment-class-01",
+      "endpoint": "class_comment_delete",
+      "facts": {
+        "activity_delta": 1,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "comment.owner.event_comment_update": {
+      "actor": "alex",
+      "fixture": "comment-event-01",
+      "endpoint": "event_comment_update",
+      "facts": {
+        "activity_delta": 1,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "comment.owner.event_comment_delete": {
+      "actor": "alex",
+      "fixture": "comment-event-01",
+      "endpoint": "event_comment_delete",
+      "facts": {
+        "activity_delta": 1,
+        "http_status": 200,
+        "decision": "allow"
+      }
+    },
+    "comment.other.branch_comment_update": {
+      "actor": "jamie",
+      "fixture": "comment-branch-01",
+      "endpoint": "branch_comment_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "comment.other.branch_comment_delete": {
+      "actor": "jamie",
+      "fixture": "comment-branch-01",
+      "endpoint": "branch_comment_delete",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "comment.other.class_comment_update": {
+      "actor": "jamie",
+      "fixture": "comment-class-01",
+      "endpoint": "class_comment_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "comment.other.class_comment_delete": {
+      "actor": "jamie",
+      "fixture": "comment-class-01",
+      "endpoint": "class_comment_delete",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "comment.other.event_comment_update": {
+      "actor": "jamie",
+      "fixture": "comment-event-01",
+      "endpoint": "event_comment_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "comment.other.event_comment_delete": {
+      "actor": "jamie",
+      "fixture": "comment-event-01",
+      "endpoint": "event_comment_delete",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 404,
+        "decision": "deny"
+      }
+    },
+    "booking.create": {
+      "actor": "jamie",
+      "fixture": "yoga-101",
+      "endpoint": "booking_create",
+      "facts": {
+        "status": "confirmed",
+        "available_spots_delta": -1,
+        "activity_delta": 1,
+        "http_status": 201
+      }
+    },
+    "booking.duplicate": {
+      "actor": "jamie",
+      "fixture": "yoga-101",
+      "endpoint": "booking_create",
+      "facts": {
+        "available_spots_delta": 0,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "duplicate_booking"
+      }
+    },
+    "booking.full_move": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_update",
+      "facts": {
+        "original_class_retained": true,
+        "capacity_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "class_full"
+      }
+    },
+    "booking.move": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_update",
+      "facts": {
+        "source_capacity_delta": 1,
+        "destination_capacity_delta": -1,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "booking.cancel": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_cancel",
+      "facts": {
+        "status": "cancelled",
+        "available_spots_delta": 1,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "booking.cancel_repeat": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_cancel",
+      "facts": {
+        "status": "cancelled",
+        "available_spots_delta": 0,
+        "activity_delta": 0,
+        "http_status": 200
+      }
+    },
+    "booking.check_in": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "class_check_in",
+      "facts": {
+        "status": "checked_in",
+        "available_spots_delta": 0,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "booking.check_in_repeat": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "class_check_in",
+      "facts": {
+        "status": "checked_in",
+        "available_spots_delta": 0,
+        "activity_delta": 0,
+        "http_status": 200
+      }
+    },
+    "booking.checked_in_cancel": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "booking_cancel",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "booking_checked_in"
+      }
+    },
+    "registration.create": {
+      "actor": "alex",
+      "fixture": "event-03",
+      "endpoint": "registration_create",
+      "facts": {
+        "status": "confirmed",
+        "available_spots_delta": -1,
+        "activity_delta": 1,
+        "http_status": 201
+      }
+    },
+    "registration.duplicate": {
+      "actor": "alex",
+      "fixture": "event-03",
+      "endpoint": "registration_create",
+      "facts": {
+        "available_spots_delta": 0,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "duplicate_registration"
+      }
+    },
+    "registration.full": {
+      "actor": "jamie",
+      "fixture": "event-03",
+      "endpoint": "registration_create",
+      "facts": {
+        "available_spots_delta": 0,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "event_full"
+      }
+    },
+    "registration.note_update": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_update",
+      "facts": {
+        "note_updated": true,
+        "enrollment_target_unchanged": true,
+        "available_spots_delta": 0,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "registration.cancel": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_cancel",
+      "facts": {
+        "status": "cancelled",
+        "available_spots_delta": 1,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "registration.cancel_repeat": {
+      "actor": "alex",
+      "fixture": "registration-seed-01",
+      "endpoint": "registration_cancel",
+      "facts": {
+        "status": "cancelled",
+        "available_spots_delta": 0,
+        "activity_delta": 0,
+        "http_status": 200
+      }
+    },
+    "recovery.alex.ack": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "password_forgot",
+      "facts": {
+        "public_ack_matches_unknown": true,
+        "delivery_count": 1,
+        "token_in_response": false,
+        "http_status": 202
+      }
+    },
+    "recovery.alex.reset": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "password_reset",
+      "facts": {
+        "prior_sessions_revoked": true,
+        "new_sign_in_succeeds": true,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "recovery.alex.invalid": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "password_reset",
+      "facts": {
+        "expired_denied": true,
+        "superseded_denied": true,
+        "role_gate_enforced": true,
+        "consumed_denied": true,
+        "password_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 400
+      }
+    },
+    "recovery.morgan.ack": {
+      "actor": "morgan",
+      "fixture": "activity-feed",
+      "endpoint": "admin_password_forgot",
+      "facts": {
+        "public_ack_matches_unknown": true,
+        "delivery_count": 1,
+        "token_in_response": false,
+        "http_status": 202
+      }
+    },
+    "recovery.morgan.reset": {
+      "actor": "morgan",
+      "fixture": "activity-feed",
+      "endpoint": "admin_password_reset",
+      "facts": {
+        "prior_sessions_revoked": true,
+        "new_sign_in_succeeds": true,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "recovery.morgan.invalid": {
+      "actor": "morgan",
+      "fixture": "activity-feed",
+      "endpoint": "admin_password_reset",
+      "facts": {
+        "expired_denied": true,
+        "superseded_denied": true,
+        "role_gate_enforced": true,
+        "consumed_denied": true,
+        "password_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 400
+      }
+    },
+    "account.password_change": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "password_update",
+      "facts": {
+        "prior_sessions_revoked": true,
+        "pending_reset_revoked": true,
+        "new_sign_in_succeeds": true,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    },
+    "account.deactivate": {
+      "actor": "alex",
+      "fixture": "booking-alex-yoga",
+      "endpoint": "profile_delete",
+      "facts": {
+        "active": false,
+        "confirmed_reservations_cancelled": true,
+        "checked_in_preserved": true,
+        "prior_sessions_revoked": true,
+        "pending_reset_revoked": true,
+        "deactivation_activity_count": 1,
+        "http_status": 200
+      }
+    },
+    "activity.member": {
+      "actor": "alex",
+      "fixture": "activity-feed",
+      "endpoint": "member_activity",
+      "facts": {
+        "actor_or_subject_only": true,
+        "own_and_admin_on_behalf_present": true,
+        "documented_shape_present": true,
+        "credentials_or_notes_present": false,
+        "newest_first": true,
+        "http_status": 200
+      }
+    },
+    "catalog.occupancy_floor": {
+      "actor": "morgan",
+      "fixture": "yoga-101",
+      "endpoint": "admin_class_update",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "capacity_below_enrollment"
+      }
+    },
+    "catalog.branch_references": {
+      "actor": "morgan",
+      "fixture": "branch-central",
+      "endpoint": "admin_branch_delete",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "record_in_use"
+      }
+    },
+    "catalog.event_references": {
+      "actor": "morgan",
+      "fixture": "event-01",
+      "endpoint": "admin_event_delete",
+      "facts": {
+        "saved_state_unchanged": true,
+        "activity_delta": 0,
+        "http_status": 409,
+        "error": "record_in_use"
+      }
+    },
+    "catalog.update_control": {
+      "actor": "morgan",
+      "fixture": "yoga-101",
+      "endpoint": "admin_class_update",
+      "facts": {
+        "public_read_matches": true,
+        "occupancy_unchanged": true,
+        "activity_delta": 1,
+        "http_status": 200
+      }
+    }
+  }
+}

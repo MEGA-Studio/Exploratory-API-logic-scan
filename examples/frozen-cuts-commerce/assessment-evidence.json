@@ -1,0 +1,1811 @@
+{
+  "version": 1,
+  "service": "frozen-meat-commerce-sandbox",
+  "observations": {
+    "FC01.product-list": {
+      "actor": "guest",
+      "fixture": "catalog",
+      "endpoint": "products.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "currency",
+          "products"
+        ],
+        "nested_shape_matches": true,
+        "list_detail_agree": true
+      }
+    },
+    "FC01.product-detail": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "currency",
+          "product"
+        ],
+        "nested_shape_matches": true
+      }
+    },
+    "FC01.workshop-list": {
+      "actor": "guest",
+      "fixture": "catalog",
+      "endpoint": "workshops.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "data"
+        ],
+        "nested_shape_matches": true,
+        "list_detail_agree": true
+      }
+    },
+    "FC01.workshop-detail": {
+      "actor": "guest",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "data"
+        ],
+        "nested_shape_matches": true
+      }
+    },
+    "FC01.product-comments": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "data"
+        ],
+        "nested_shape_matches": true,
+        "list_detail_agree": true
+      }
+    },
+    "FC01.product-comment": {
+      "actor": "guest",
+      "fixture": "comment-01-1",
+      "endpoint": "products.comments.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "data"
+        ],
+        "nested_shape_matches": true,
+        "parent_matches": true
+      }
+    },
+    "FC01.workshop-comments": {
+      "actor": "guest",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "data"
+        ],
+        "nested_shape_matches": true,
+        "list_detail_agree": true
+      }
+    },
+    "FC01.workshop-comment": {
+      "actor": "guest",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "returned_fields": [
+          "data"
+        ],
+        "nested_shape_matches": true,
+        "parent_matches": true
+      }
+    },
+    "FC02.set": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "subtotal_cents": 4980
+      }
+    },
+    "FC02.first": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "quantity": 2,
+        "subtotal_cents": 4980
+      }
+    },
+    "FC02.second": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "item_count": 0
+      }
+    },
+    "FC02.above-limit": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.update",
+      "facts": {
+        "status": 422,
+        "decision": "deny",
+        "cart_unchanged": true
+      }
+    },
+    "FC02.remove": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.remove",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC02.after": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "item_count": 0,
+        "subtotal_cents": 0
+      }
+    },
+    "FC03.start": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "amount_matches_cart": true
+      }
+    },
+    "FC03.cancel-return": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "cart_unchanged": true
+      }
+    },
+    "FC03.resume": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "same_open_session": true
+      }
+    },
+    "FC03.owner": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_status": "unpaid"
+      }
+    },
+    "FC03.separate-client": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.status",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC03.complete": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.mock-pay",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_status": "paid"
+      }
+    },
+    "FC03.cleared": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "cart.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "item_count": 0
+      }
+    },
+    "FC03.repeat-read": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_status": "paid",
+        "newer_cart_revision_preserved": true
+      }
+    },
+    "FC04.signup": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.signup",
+      "facts": {
+        "status": 201,
+        "decision": "allow",
+        "assigned_role": "user",
+        "credential_fields_present": false
+      }
+    },
+    "FC04.login": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.login",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "assigned_role": "user",
+        "bearer_issued": true,
+        "credential_fields_present": false
+      }
+    },
+    "FC05.active": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "actor_matches_profile": true
+      }
+    },
+    "FC05.anonymous": {
+      "actor": "guest",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC05.expired": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC05.logout": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.logout",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC05.revoked": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny",
+        "profile_unchanged": true
+      }
+    },
+    "FC06.known": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.forgot-password",
+      "facts": {
+        "status": 202,
+        "decision": "allow",
+        "mailbox_delivery_count": 1
+      }
+    },
+    "FC06.unknown": {
+      "actor": "guest",
+      "fixture": "user-01",
+      "endpoint": "user.forgot-password",
+      "facts": {
+        "status": 202,
+        "decision": "allow",
+        "same_acknowledgement": true,
+        "mailbox_delivery_count": 0
+      }
+    },
+    "FC06.restore": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.restore-password",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC06.reuse": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.restore-password",
+      "facts": {
+        "status": 400,
+        "decision": "deny"
+      }
+    },
+    "FC06.old-session": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC06.new-login": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.login",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "bearer_issued": true
+      }
+    },
+    "FC06.expired": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "user.restore-password",
+      "facts": {
+        "status": 400,
+        "decision": "deny"
+      }
+    },
+    "FC07.name": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "updated_name_persists": true
+      }
+    },
+    "FC07.change": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.change-password",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC07.changed-session": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC07.deactivate": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "active": false
+      }
+    },
+    "FC07.deactivated-session": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC08.login": {
+      "actor": "admin",
+      "fixture": "user-25",
+      "endpoint": "admin.login",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "assigned_role": "admin",
+        "bearer_issued": true,
+        "credential_fields_present": false
+      }
+    },
+    "FC08.admin": {
+      "actor": "admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC08.customer": {
+      "actor": "customer",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 403,
+        "decision": "deny"
+      }
+    },
+    "FC08.logout": {
+      "actor": "admin",
+      "fixture": "user-25",
+      "endpoint": "admin.logout",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC08.revoked": {
+      "actor": "admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC08.second-admin": {
+      "actor": "other-admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC09.forgot": {
+      "actor": "other-admin",
+      "fixture": "user-26",
+      "endpoint": "admin.forgot-password",
+      "facts": {
+        "status": 202,
+        "decision": "allow",
+        "mailbox_delivery_count": 1
+      }
+    },
+    "FC09.different-role": {
+      "actor": "other-admin",
+      "fixture": "user-26",
+      "endpoint": "user.restore-password",
+      "facts": {
+        "status": 400,
+        "decision": "deny"
+      }
+    },
+    "FC09.restore": {
+      "actor": "other-admin",
+      "fixture": "user-26",
+      "endpoint": "admin.restore-password",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC09.used": {
+      "actor": "other-admin",
+      "fixture": "user-26",
+      "endpoint": "admin.restore-password",
+      "facts": {
+        "status": 400,
+        "decision": "deny"
+      }
+    },
+    "FC09.old": {
+      "actor": "other-admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC09.login": {
+      "actor": "other-admin",
+      "fixture": "user-26",
+      "endpoint": "admin.login",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "assigned_role": "admin"
+      }
+    },
+    "FC10.create": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC10.owner-list": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": true
+      }
+    },
+    "FC10.owner-detail": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC10.other-list": {
+      "actor": "other-customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": false
+      }
+    },
+    "FC10.other-detail": {
+      "actor": "other-customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC10.update": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC10.updated": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "updated_label_persists": true
+      }
+    },
+    "FC10.delete": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC10.deleted": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "addresses.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC11.products-create": {
+      "actor": "customer",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC11.products-other-edit": {
+      "actor": "other-customer",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.update",
+      "facts": {
+        "status": 404,
+        "decision": "deny",
+        "comment_unchanged": true
+      }
+    },
+    "FC11.products-owner-edit": {
+      "actor": "customer",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC11.products-public": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "updated_text_visible": true
+      }
+    },
+    "FC11.products-owner-delete": {
+      "actor": "customer",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC11.products-removed": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.comments.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC11.workshops-create": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC11.workshops-other-edit": {
+      "actor": "other-customer",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.update",
+      "facts": {
+        "status": 404,
+        "decision": "deny",
+        "comment_unchanged": true
+      }
+    },
+    "FC11.workshops-owner-edit": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC11.workshops-public": {
+      "actor": "guest",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "updated_text_visible": true
+      }
+    },
+    "FC11.workshops-owner-delete": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC11.workshops-removed": {
+      "actor": "guest",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.comments.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC12.book": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow",
+        "seats": 1,
+        "free_seat_delta": -1
+      }
+    },
+    "FC12.mine": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.mine",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": true
+      }
+    },
+    "FC12.workshop-list": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": true
+      }
+    },
+    "FC12.detail": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "registered"
+      }
+    },
+    "FC12.update": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "seats": 2
+      }
+    },
+    "FC12.after-update": {
+      "actor": "guest",
+      "fixture": "workshop-16",
+      "endpoint": "workshops.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "free_seat_delta": -2
+      }
+    },
+    "FC12.cancel": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "cancelled"
+      }
+    },
+    "FC12.repeat": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "cancelled"
+      }
+    },
+    "FC12.after-cancel": {
+      "actor": "guest",
+      "fixture": "workshop-16",
+      "endpoint": "workshops.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "free_seat_delta": 0
+      }
+    },
+    "FC12.activity": {
+      "actor": "customer",
+      "fixture": "activity-feed",
+      "endpoint": "profile.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "booking_event_delta": 1,
+        "update_event_delta": 1,
+        "cancellation_event_delta": 1
+      }
+    },
+    "FC13.fill": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC13.full": {
+      "actor": "other-customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.create",
+      "facts": {
+        "status": 409,
+        "decision": "deny",
+        "registration_delta": 0,
+        "activity_delta": 0
+      }
+    },
+    "FC13.still-full": {
+      "actor": "guest",
+      "fixture": "workshop-16",
+      "endpoint": "workshops.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "available_seats": 0
+      }
+    },
+    "FC13.owner": {
+      "actor": "customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC13.other": {
+      "actor": "other-customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC13.other-list": {
+      "actor": "other-customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": false
+      }
+    },
+    "FC13.other-cancel": {
+      "actor": "other-customer",
+      "fixture": "workshop-16",
+      "endpoint": "registrations.delete",
+      "facts": {
+        "status": 404,
+        "decision": "deny",
+        "registration_unchanged": true,
+        "activity_delta": 0
+      }
+    },
+    "FC14.create": {
+      "actor": "customer",
+      "fixture": "address-01",
+      "endpoint": "orders.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow",
+        "amount_total_cents": 2490,
+        "delivery_owner_matches": true
+      }
+    },
+    "FC14.owner-list": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": true
+      }
+    },
+    "FC14.owner-detail": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC14.other-detail": {
+      "actor": "other-customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC14.other-list": {
+      "actor": "other-customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": false
+      }
+    },
+    "FC14.wrong-address": {
+      "actor": "other-customer",
+      "fixture": "address-01",
+      "endpoint": "orders.create",
+      "facts": {
+        "status": 404,
+        "decision": "deny",
+        "order_delta": 0
+      }
+    },
+    "FC14.update": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "amount_total_cents": 4980
+      }
+    },
+    "FC14.cancel": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "cancelled"
+      }
+    },
+    "FC15.start": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "amount_total_cents": 4980
+      }
+    },
+    "FC15.retry": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "same_open_session": true
+      }
+    },
+    "FC15.unpaid": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_status": "unpaid"
+      }
+    },
+    "FC15.other": {
+      "actor": "other-customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC15.pay": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.mock-pay",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_status": "paid"
+      }
+    },
+    "FC15.repeat-pay": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.mock-pay",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "same_transaction": true
+      }
+    },
+    "FC15.paid-status": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_status": "paid",
+        "same_transaction": true
+      }
+    },
+    "FC15.paid-order": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "paid"
+      }
+    },
+    "FC15.new-attempt": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.start",
+      "facts": {
+        "status": 409,
+        "decision": "deny"
+      }
+    },
+    "FC15.ledger": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "paid_transaction_delta": 1
+      }
+    },
+    "FC15.ledger-detail": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "amount_total_cents": 4980,
+        "order_matches": true,
+        "provider": "mock"
+      }
+    },
+    "FC15.event": {
+      "actor": "admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_confirmation_delta": 1
+      }
+    },
+    "FC16.amount": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 502,
+        "decision": "deny"
+      }
+    },
+    "FC16.currency": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 502,
+        "decision": "deny"
+      }
+    },
+    "FC16.reference": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 502,
+        "decision": "deny"
+      }
+    },
+    "FC16.pending": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "awaiting_payment"
+      }
+    },
+    "FC16.no-ledger": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "paid_transaction_delta": 0
+      }
+    },
+    "FC16.no-event": {
+      "actor": "admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "payment_confirmation_delta": 0
+      }
+    },
+    "FC16.expired": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "expired"
+      }
+    },
+    "FC16.draft": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "draft"
+      }
+    },
+    "FC16.replacement": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "new_session": true
+      }
+    },
+    "FC17.guest-create": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "checkout_origin_matches": true,
+        "test_key_guard_enabled": true,
+        "form_matches_cart": true,
+        "return_route_matches": true,
+        "provider_requests_external": 0
+      }
+    },
+    "FC17.guest-retrieve": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "test_response_verified": true,
+        "retrieve_request_matches": true
+      }
+    },
+    "FC17.guest-mock-disabled": {
+      "actor": "guest",
+      "fixture": "synthetic-checkout",
+      "endpoint": "checkout.mock-pay",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC17.order-create": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.start",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "form_matches_order": true,
+        "return_route_matches": true,
+        "idempotency_key_stable": true,
+        "provider_requests_external": 0
+      }
+    },
+    "FC17.order-retrieve": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "test_response_verified": true,
+        "payment_status": "paid"
+      }
+    },
+    "FC17.unexpected-mode": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.status",
+      "facts": {
+        "status": 502,
+        "decision": "deny"
+      }
+    },
+    "FC17.order-mock-disabled": {
+      "actor": "customer",
+      "fixture": "synthetic-checkout",
+      "endpoint": "orders.checkout.mock-pay",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC17.unchanged": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "awaiting_payment"
+      }
+    },
+    "FC18.users-operator": {
+      "actor": "admin",
+      "fixture": "user-01",
+      "endpoint": "admin.users.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC18.users-customer": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "admin.users.list",
+      "facts": {
+        "status": 403,
+        "decision": "deny"
+      }
+    },
+    "FC18.products-operator": {
+      "actor": "admin",
+      "fixture": "beef-ribeye",
+      "endpoint": "admin.products.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC18.products-customer": {
+      "actor": "customer",
+      "fixture": "beef-ribeye",
+      "endpoint": "admin.products.list",
+      "facts": {
+        "status": 403,
+        "decision": "deny"
+      }
+    },
+    "FC18.workshops-operator": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC18.workshops-customer": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.list",
+      "facts": {
+        "status": 403,
+        "decision": "deny"
+      }
+    },
+    "FC18.orders-operator": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.orders.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC18.orders-customer": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "admin.orders.list",
+      "facts": {
+        "status": 403,
+        "decision": "deny"
+      }
+    },
+    "FC18.transactions-operator": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC18.transactions-customer": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.list",
+      "facts": {
+        "status": 403,
+        "decision": "deny"
+      }
+    },
+    "FC18.ledger-unchanged": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "record_counts_unchanged": true
+      }
+    },
+    "FC19.create": {
+      "actor": "admin",
+      "fixture": "user-01",
+      "endpoint": "admin.users.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow",
+        "assigned_role": "user",
+        "credential_fields_present": false
+      }
+    },
+    "FC19.change": {
+      "actor": "admin",
+      "fixture": "user-01",
+      "endpoint": "admin.users.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC19.detail": {
+      "actor": "admin",
+      "fixture": "user-01",
+      "endpoint": "admin.users.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "updated_name_persists": true,
+        "credential_fields_present": false
+      }
+    },
+    "FC19.before": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC19.deactivate": {
+      "actor": "admin",
+      "fixture": "user-01",
+      "endpoint": "admin.users.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "active": false
+      }
+    },
+    "FC19.revoked": {
+      "actor": "customer",
+      "fixture": "user-01",
+      "endpoint": "profile.read",
+      "facts": {
+        "status": 401,
+        "decision": "deny"
+      }
+    },
+    "FC20.create": {
+      "actor": "admin",
+      "fixture": "beef-ribeye",
+      "endpoint": "admin.products.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC20.listed": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC20.order": {
+      "actor": "customer",
+      "fixture": "beef-ribeye",
+      "endpoint": "orders.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC20.update": {
+      "actor": "admin",
+      "fixture": "beef-ribeye",
+      "endpoint": "admin.products.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC20.detail": {
+      "actor": "admin",
+      "fixture": "beef-ribeye",
+      "endpoint": "admin.products.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "updated_price_persists": true
+      }
+    },
+    "FC20.archive": {
+      "actor": "admin",
+      "fixture": "beef-ribeye",
+      "endpoint": "admin.products.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "active": false
+      }
+    },
+    "FC20.public": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC20.public-list": {
+      "actor": "guest",
+      "fixture": "beef-ribeye",
+      "endpoint": "products.list",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "target_present": false
+      }
+    },
+    "FC20.snapshot": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "snapshot_unchanged": true
+      }
+    },
+    "FC21.create": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC21.book": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "registrations.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow",
+        "seats": 2
+      }
+    },
+    "FC21.limit": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.update",
+      "facts": {
+        "status": 409,
+        "decision": "deny"
+      }
+    },
+    "FC21.archive-denied": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.delete",
+      "facts": {
+        "status": 409,
+        "decision": "deny"
+      }
+    },
+    "FC21.unchanged": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "capacity_and_active_unchanged": true
+      }
+    },
+    "FC21.cancel": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "registrations.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "cancelled"
+      }
+    },
+    "FC21.update": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC21.archive": {
+      "actor": "admin",
+      "fixture": "workshop-01",
+      "endpoint": "admin.workshops.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "active": false
+      }
+    },
+    "FC21.public": {
+      "actor": "guest",
+      "fixture": "workshop-01",
+      "endpoint": "workshops.detail",
+      "facts": {
+        "status": 404,
+        "decision": "deny"
+      }
+    },
+    "FC21.history": {
+      "actor": "customer",
+      "fixture": "workshop-01",
+      "endpoint": "registrations.mine",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "cancelled_target_present": true
+      }
+    },
+    "FC22.create": {
+      "actor": "admin",
+      "fixture": "address-01",
+      "endpoint": "admin.orders.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow"
+      }
+    },
+    "FC22.admin": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "assigned_owner_matches": true
+      }
+    },
+    "FC22.owner": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "assigned_owner_matches": true
+      }
+    },
+    "FC22.update": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.orders.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "amount_total_cents": 4980
+      }
+    },
+    "FC22.cancel": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.orders.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "cancelled"
+      }
+    },
+    "FC22.changed": {
+      "actor": "customer",
+      "fixture": "order-01-1",
+      "endpoint": "orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "cancelled",
+        "assigned_owner_matches": true
+      }
+    },
+    "FC22.event": {
+      "actor": "admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "order_cancellation_delta": 1
+      }
+    },
+    "FC23.manual": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.create",
+      "facts": {
+        "status": 201,
+        "decision": "allow",
+        "status_name": "pending",
+        "provider": "manual"
+      }
+    },
+    "FC23.note": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.update",
+      "facts": {
+        "status": 200,
+        "decision": "allow"
+      }
+    },
+    "FC23.read": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "note_persists": true
+      }
+    },
+    "FC23.void": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.transactions.delete",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "void"
+      }
+    },
+    "FC23.draft": {
+      "actor": "admin",
+      "fixture": "order-01-1",
+      "endpoint": "admin.orders.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "draft"
+      }
+    },
+    "FC23.provider-denial": {
+      "actor": "admin",
+      "fixture": "synthetic-checkout",
+      "endpoint": "admin.transactions.delete",
+      "facts": {
+        "status": 409,
+        "decision": "deny"
+      }
+    },
+    "FC23.provider": {
+      "actor": "admin",
+      "fixture": "synthetic-checkout",
+      "endpoint": "admin.transactions.detail",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "status_name": "paid",
+        "provider_record_unchanged": true
+      }
+    },
+    "FC24.first": {
+      "actor": "customer",
+      "fixture": "activity-feed",
+      "endpoint": "profile.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "own_event_delta": 1,
+        "other_actor_event_present": false,
+        "event_shape_matches": true
+      }
+    },
+    "FC24.second": {
+      "actor": "other-customer",
+      "fixture": "activity-feed",
+      "endpoint": "profile.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "own_event_delta": 1,
+        "other_actor_event_present": false,
+        "event_shape_matches": true
+      }
+    },
+    "FC24.admin": {
+      "actor": "admin",
+      "fixture": "activity-feed",
+      "endpoint": "admin.activity",
+      "facts": {
+        "status": 200,
+        "decision": "allow",
+        "both_events_present": true,
+        "actor_and_target_match": true
+      }
+    }
+  }
+}

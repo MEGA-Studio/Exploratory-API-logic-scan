@@ -1,0 +1,1508 @@
+{
+  "version": 1,
+  "service": "frozen-meat-commerce-sandbox",
+  "root_url": "http://127.0.0.1:8786",
+  "actors": [
+    "guest",
+    "customer",
+    "other-customer",
+    "admin",
+    "other-admin"
+  ],
+  "fixtures": [
+    "catalog",
+    "beef-ribeye",
+    "beef-short-rib",
+    "chicken-thigh",
+    "chicken-wing",
+    "pork-belly",
+    "lamb-shoulder",
+    "frozen-cut-01",
+    "frozen-cut-02",
+    "frozen-cut-03",
+    "frozen-cut-04",
+    "frozen-cut-05",
+    "frozen-cut-06",
+    "frozen-cut-07",
+    "frozen-cut-08",
+    "frozen-cut-09",
+    "frozen-cut-10",
+    "user-01",
+    "user-02",
+    "user-25",
+    "user-26",
+    "address-01",
+    "workshop-01",
+    "workshop-16",
+    "order-01-1",
+    "registration-01-1",
+    "comment-01-1",
+    "activity-feed",
+    "synthetic-checkout"
+  ],
+  "endpoints": [
+    {
+      "id": "products.list",
+      "method": "GET",
+      "path": "/api/products",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "currency",
+        "products"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "products.detail",
+      "method": "GET",
+      "path": "/api/products/{sku}",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "currency",
+        "product"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "cart.read",
+      "method": "GET",
+      "path": "/api/cart",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "items",
+        "currency",
+        "mode",
+        "subtotal"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "cart.update",
+      "method": "PUT",
+      "path": "/api/cart/items/{sku}",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "quantity"
+      ],
+      "response_fields": [
+        "items",
+        "currency",
+        "mode",
+        "subtotal"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "cart.remove",
+      "method": "DELETE",
+      "path": "/api/cart/items/{sku}",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "items",
+        "currency",
+        "mode",
+        "subtotal"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "checkout.start",
+      "method": "POST",
+      "path": "/api/checkout/sessions",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "session_id",
+        "checkout_url",
+        "amount_total",
+        "currency",
+        "mode"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "checkout.status",
+      "method": "GET",
+      "path": "/api/checkout/sessions/{session_id}",
+      "path_params": [
+        "session_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "session_id",
+        "status",
+        "payment_status",
+        "amount_total",
+        "currency",
+        "mode"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "checkout.mock-pay",
+      "method": "POST",
+      "path": "/api/checkout/sessions/{session_id}/pay",
+      "path_params": [
+        "session_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "session_id",
+        "status",
+        "payment_status",
+        "amount_total",
+        "currency",
+        "mode"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "user.login",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "email",
+        "password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "user.logout",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "user.forgot-password",
+      "method": "POST",
+      "path": "/api/auth/forgot-password",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "email"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "user.restore-password",
+      "method": "POST",
+      "path": "/api/auth/restore-password",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "token",
+        "new_password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.login",
+      "method": "POST",
+      "path": "/api/admin/auth/login",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "email",
+        "password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "admin.logout",
+      "method": "POST",
+      "path": "/api/admin/auth/logout",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.forgot-password",
+      "method": "POST",
+      "path": "/api/admin/auth/forgot-password",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "email"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.restore-password",
+      "method": "POST",
+      "path": "/api/admin/auth/restore-password",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "token",
+        "new_password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "user.signup",
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "name",
+        "email",
+        "password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "profile.read",
+      "method": "GET",
+      "path": "/api/profile",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "profile.update",
+      "method": "PUT",
+      "path": "/api/profile",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "name"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "profile.delete",
+      "method": "DELETE",
+      "path": "/api/profile",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "profile.change-password",
+      "method": "POST",
+      "path": "/api/profile/password",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "current_password",
+        "new_password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "profile.activity",
+      "method": "GET",
+      "path": "/api/profile/activity",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "workshops.list",
+      "method": "GET",
+      "path": "/api/workshops",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "workshops.detail",
+      "method": "GET",
+      "path": "/api/workshops/{workshop_id}",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "public"
+      ]
+    },
+    {
+      "id": "products.comments.list",
+      "method": "GET",
+      "path": "/api/products/{sku}/comments",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "public"
+      ]
+    },
+    {
+      "id": "products.comments.detail",
+      "method": "GET",
+      "path": "/api/products/{sku}/comments/{comment_id}",
+      "path_params": [
+        "sku",
+        "comment_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "public"
+      ]
+    },
+    {
+      "id": "products.comments.create",
+      "method": "POST",
+      "path": "/api/products/{sku}/comments",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "text"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "products.comments.update",
+      "method": "PUT",
+      "path": "/api/products/{sku}/comments/{comment_id}",
+      "path_params": [
+        "sku",
+        "comment_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "text"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "products.comments.delete",
+      "method": "DELETE",
+      "path": "/api/products/{sku}/comments/{comment_id}",
+      "path_params": [
+        "sku",
+        "comment_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "workshops.comments.list",
+      "method": "GET",
+      "path": "/api/workshops/{workshop_id}/comments",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "public"
+      ]
+    },
+    {
+      "id": "workshops.comments.detail",
+      "method": "GET",
+      "path": "/api/workshops/{workshop_id}/comments/{comment_id}",
+      "path_params": [
+        "workshop_id",
+        "comment_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "public"
+      ]
+    },
+    {
+      "id": "workshops.comments.create",
+      "method": "POST",
+      "path": "/api/workshops/{workshop_id}/comments",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "text"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "workshops.comments.update",
+      "method": "PUT",
+      "path": "/api/workshops/{workshop_id}/comments/{comment_id}",
+      "path_params": [
+        "workshop_id",
+        "comment_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "text"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "workshops.comments.delete",
+      "method": "DELETE",
+      "path": "/api/workshops/{workshop_id}/comments/{comment_id}",
+      "path_params": [
+        "workshop_id",
+        "comment_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "registrations.mine",
+      "method": "GET",
+      "path": "/api/profile/registrations",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "registrations.list",
+      "method": "GET",
+      "path": "/api/workshops/{workshop_id}/registrations",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "registrations.detail",
+      "method": "GET",
+      "path": "/api/workshops/{workshop_id}/registrations/{registration_id}",
+      "path_params": [
+        "workshop_id",
+        "registration_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "registrations.create",
+      "method": "POST",
+      "path": "/api/workshops/{workshop_id}/registrations",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "seats"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "registrations.update",
+      "method": "PUT",
+      "path": "/api/workshops/{workshop_id}/registrations/{registration_id}",
+      "path_params": [
+        "workshop_id",
+        "registration_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "seats"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "registrations.delete",
+      "method": "DELETE",
+      "path": "/api/workshops/{workshop_id}/registrations/{registration_id}",
+      "path_params": [
+        "workshop_id",
+        "registration_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "addresses.list",
+      "method": "GET",
+      "path": "/api/addresses",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "addresses.detail",
+      "method": "GET",
+      "path": "/api/addresses/{address_id}",
+      "path_params": [
+        "address_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "addresses.create",
+      "method": "POST",
+      "path": "/api/addresses",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "label",
+        "recipient",
+        "line1",
+        "postal_code"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "addresses.update",
+      "method": "PUT",
+      "path": "/api/addresses/{address_id}",
+      "path_params": [
+        "address_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "label",
+        "recipient",
+        "line1",
+        "postal_code"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "addresses.delete",
+      "method": "DELETE",
+      "path": "/api/addresses/{address_id}",
+      "path_params": [
+        "address_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "orders.list",
+      "method": "GET",
+      "path": "/api/orders",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "orders.detail",
+      "method": "GET",
+      "path": "/api/orders/{order_id}",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "orders.create",
+      "method": "POST",
+      "path": "/api/orders",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "address_id",
+        "items"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "orders.update",
+      "method": "PUT",
+      "path": "/api/orders/{order_id}",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "address_id",
+        "items"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "orders.delete",
+      "method": "DELETE",
+      "path": "/api/orders/{order_id}",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "orders.checkout.start",
+      "method": "POST",
+      "path": "/api/orders/{order_id}/checkout",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "orders.checkout.status",
+      "method": "GET",
+      "path": "/api/orders/{order_id}/checkout/{session_id}",
+      "path_params": [
+        "order_id",
+        "session_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "orders.checkout.mock-pay",
+      "method": "POST",
+      "path": "/api/orders/{order_id}/checkout/{session_id}/pay",
+      "path_params": [
+        "order_id",
+        "session_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.activity",
+      "method": "GET",
+      "path": "/api/admin/activity",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.users.list",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.users.detail",
+      "method": "GET",
+      "path": "/api/admin/users/{user_id}",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.users.create",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "name",
+        "email",
+        "password"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.users.update",
+      "method": "PUT",
+      "path": "/api/admin/users/{user_id}",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "name",
+        "active"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.users.delete",
+      "method": "DELETE",
+      "path": "/api/admin/users/{user_id}",
+      "path_params": [
+        "user_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.products.list",
+      "method": "GET",
+      "path": "/api/admin/products",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.products.detail",
+      "method": "GET",
+      "path": "/api/admin/products/{sku}",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.products.create",
+      "method": "POST",
+      "path": "/api/admin/products",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "sku",
+        "name",
+        "category",
+        "pack",
+        "description",
+        "unit_amount",
+        "max_quantity",
+        "active"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.products.update",
+      "method": "PUT",
+      "path": "/api/admin/products/{sku}",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "name",
+        "category",
+        "pack",
+        "description",
+        "unit_amount",
+        "max_quantity",
+        "active"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.products.delete",
+      "method": "DELETE",
+      "path": "/api/admin/products/{sku}",
+      "path_params": [
+        "sku"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.workshops.list",
+      "method": "GET",
+      "path": "/api/admin/workshops",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.workshops.detail",
+      "method": "GET",
+      "path": "/api/admin/workshops/{workshop_id}",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.workshops.create",
+      "method": "POST",
+      "path": "/api/admin/workshops",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "title",
+        "description",
+        "starts_at",
+        "capacity",
+        "active"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.workshops.update",
+      "method": "PUT",
+      "path": "/api/admin/workshops/{workshop_id}",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "title",
+        "description",
+        "starts_at",
+        "capacity",
+        "active"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.workshops.delete",
+      "method": "DELETE",
+      "path": "/api/admin/workshops/{workshop_id}",
+      "path_params": [
+        "workshop_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.orders.list",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.orders.detail",
+      "method": "GET",
+      "path": "/api/admin/orders/{order_id}",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.orders.create",
+      "method": "POST",
+      "path": "/api/admin/orders",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "user_id",
+        "address_id",
+        "items"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.orders.update",
+      "method": "PUT",
+      "path": "/api/admin/orders/{order_id}",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "address_id",
+        "items"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.orders.delete",
+      "method": "DELETE",
+      "path": "/api/admin/orders/{order_id}",
+      "path_params": [
+        "order_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "object_scope",
+        "role_scope",
+        "session_validity"
+      ]
+    },
+    {
+      "id": "admin.transactions.list",
+      "method": "GET",
+      "path": "/api/admin/transactions",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.transactions.detail",
+      "method": "GET",
+      "path": "/api/admin/transactions/{transaction_id}",
+      "path_params": [
+        "transaction_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.transactions.create",
+      "method": "POST",
+      "path": "/api/admin/transactions",
+      "path_params": [],
+      "query_params": [],
+      "body_fields": [
+        "order_id",
+        "note"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.transactions.update",
+      "method": "PUT",
+      "path": "/api/admin/transactions/{transaction_id}",
+      "path_params": [
+        "transaction_id"
+      ],
+      "query_params": [],
+      "body_fields": [
+        "note"
+      ],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    },
+    {
+      "id": "admin.transactions.delete",
+      "method": "DELETE",
+      "path": "/api/admin/transactions/{transaction_id}",
+      "path_params": [
+        "transaction_id"
+      ],
+      "query_params": [],
+      "body_fields": [],
+      "response_fields": [
+        "data"
+      ],
+      "policies": [
+        "role_scope",
+        "session_validity",
+        "workflow_state"
+      ]
+    }
+  ]
+}
