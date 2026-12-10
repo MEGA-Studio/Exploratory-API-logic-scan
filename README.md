@@ -16,6 +16,8 @@ Use this prompt to run **Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner)** 
 Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner) using the booking system example in examples/ as the input manifest. Build the isolated reference model and generate assessment-plan.md, strategies.json, and actions.json inside a new scan_history/ run directory. Stop before executing any attack scripts or live probes.
 ```
 
+It will create a timestamped folder under `scan_history/` so you can inspect the generated contracts, mock fixtures, decoy logs, and calling sequences immediately.
+
 ### Option B: Start with a Mock Sandbox Environment
 Use this prompt to run **Mode 2 (Business-Requirement Sandbox Builder)** and generate a standalone local backend API with synthetic fixtures from scratch:
 
@@ -23,7 +25,16 @@ Use this prompt to run **Mode 2 (Business-Requirement Sandbox Builder)** and gen
 Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 2 (Business-Requirement Sandbox Builder) to create an isolated local sports booking API sandbox with user and admin roles, ownership rules, synthetic mock datasets, and baseline health checks inside a new scan_history/ run directory. Keep everything strictly local and do not touch external systems.
 ```
 
-Both options create a timestamped folder under `scan_history/` so you can inspect the generated contracts, mock fixtures, and calling sequences immediately.
+If the AI is lazy and it builds less than 10 APIs and 20 data records, you can further instruct it to expand the scope. For example, "user comments to products and admin CRUD", "user booking, cancallation and admin CRUD".
+
+### Option C: Deploy a Decoy Honeypot Environment
+Use this prompt to run **Mode 4 (Manifest-Driven Honeypot Environment)** and build an isolated decoy API seeded with synthetic records to trap and log AI-assisted scraping or BOLA probing:
+
+```text
+Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 4 (Manifest-Driven Honeypot Environment) using the booking system example in examples/ as the base contract. Build an isolated local decoy backend seeded with realistic synthetic/fictional records, interaction logging, and defender triage notes inside a new scan_history/ run directory. Ensure zero access to real or production data.
+```
+
+
 
 
 ## Start in Codex
