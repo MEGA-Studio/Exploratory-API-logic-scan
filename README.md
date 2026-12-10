@@ -83,6 +83,6 @@ See [workflow formats](WORKFLOW_FORMATS.md) for required filenames, Markdown tab
 - **Assessment Report & Evidence (When Executed):** Expected vs. actual results for every check, ordered sanitized API call sequences, state-change verification, mismatches, evidence gaps, and blocked checks evaluated via the offline evaluator[cite: 2, 3].
 - **Honeypot / Decoy Artifacts (When in Honeypot Mode):** Modified backend endpoints, synthetic/decoy mock datasets designed to attract and contain AI-assisted scraping/exfiltration attempts, and interaction logs/triage notes[cite: 1, 2].
 
-## Contact Us for Cybersecurity Services
+## Contact Us
 
 Reach out to us directly at <info@megastud.io>.
