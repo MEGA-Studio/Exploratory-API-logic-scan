@@ -7,13 +7,24 @@ An evidence-based API security assessment, sandbox generation, strategy-planning
 
 ## 5-Minute Quickstart
 
-Want to see how the workflow operates without spinning up external targets or running live attack probes? Open this repository in **Codex** or **Claude Code** and paste the prompt below to run **Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner)** against the included booking system example:
+Open this repository in **Codex** or **Claude Code** and paste one of the prompts below to test the workflow in under two minutes without touching external or production systems.
+
+### Option A: Run with an Existing API Manifest (Strategy-Only)
+Use this prompt to run **Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner)** against the included booking system example and generate attack strategies without executing live probes:
 
 ```text
-Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner) using the booking system example in examples/ as the input contract. Build the isolated reference model and generate assessment-plan.md, strategies.json, and actions.json inside a new scan_history/ run directory. Stop before executing any attack scripts or live probes.
+Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner) using the booking system example in examples/ as the input manifest. Build the isolated reference model and generate assessment-plan.md, strategies.json, and actions.json inside a new scan_history/ run directory. Stop before executing any attack scripts or live probes.
 ```
 
-In under two minutes, you will have a timestamped run folder under `scan_history/` containing a complete BOLA/IDOR attack strategy plan and ordered multi-step API calling sequences ready for review.
+### Option B: Start with a Mock Sandbox Environment
+Use this prompt to run **Mode 2 (Business-Requirement Sandbox Builder)** and generate a standalone local backend API with synthetic fixtures from scratch:
+
+```text
+Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 2 (Business-Requirement Sandbox Builder) to create an isolated local sports booking API sandbox with user and admin roles, ownership rules, synthetic mock datasets, and baseline health checks inside a new scan_history/ run directory. Keep everything strictly local and do not touch external systems.
+```
+
+Both options create a timestamped folder under `scan_history/` so you can inspect the generated contracts, mock fixtures, and calling sequences immediately.
+
 
 ## Start in Codex
 
