@@ -5,6 +5,16 @@
 
 An evidence-based API security assessment, sandbox generation, strategy-planning, and honeypot simulation workflow for Codex and Claude Code[cite: 1, 2]. It supports four distinct operational modes while enforcing explicit scope confirmation, isolated non-production sandboxes, synthetic/masked fixtures, and auditable run records[cite: 1, 2].
 
+## 5-Minute Quickstart
+
+Want to see how the workflow operates without spinning up external targets or running live attack probes? Open this repository in **Codex** or **Claude Code** and paste the prompt below to run **Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner)** against the included booking system example:
+
+```text
+Follow AGENTS.md (and CLAUDE.md if in Claude Code). Run Mode 3 (Manifest-to-Sandbox + Strategy-Only Planner) using the booking system example in examples/ as the input contract. Build the isolated reference model and generate assessment-plan.md, strategies.json, and actions.json inside a new scan_history/ run directory. Stop before executing any attack scripts or live probes.
+```
+
+In under two minutes, you will have a timestamped run folder under `scan_history/` containing a complete BOLA/IDOR attack strategy plan and ordered multi-step API calling sequences ready for review.
+
 ## Start in Codex
 
 Open this repository as the local workspace in Codex. Ask Codex to use the prompt or mode for the workflow you want and follow [AGENTS.md](AGENTS.md)[cite: 1, 2]. To continue an existing run, include its `scan_history/…` path in the chat[cite: 2].
